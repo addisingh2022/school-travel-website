@@ -42,6 +42,30 @@ npm run build
 npm run start
 ```
 
+## Deploy changes
+
+Run the deployment script from this project directory:
+
+```bash
+npm run deploy
+```
+
+It runs lint and the production build, stages all repository changes, asks for a commit message, commits them, and pushes the current branch to `origin`. To run the checks without staging, committing, or pushing:
+
+```bash
+npm run deploy -- --dry-run
+```
+
+You can provide a commit message directly for non-interactive use:
+
+```bash
+npm run deploy -- "Describe the website update"
+```
+
+Pushing triggers a production deployment only if the GitHub repository is connected to Vercel and the current branch is configured as its production branch. The script does not wait for or verify Vercel's deployment result; check the Vercel dashboard for that status.
+
+Set `RESEND_API_KEY` in the Vercel project's environment variables to enable contact-form email delivery. Do not commit the key to the repository.
+
 ## Vercel Deployment
 
 1. Push this project to a Git repository.
