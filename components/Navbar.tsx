@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 
 const menu = [
@@ -11,9 +12,16 @@ const menu = [
 export default function Navbar() {
   return (
     <header className="border-b border-slate-200/80 bg-white/95 backdrop-blur-xl sticky top-0 z-50">
-      <div className="container mx-auto flex items-center justify-between py-5">
-        <Link href="/" className="text-xl font-semibold tracking-tight text-navy">
-          Beyond4Walls
+      <div className="container mx-auto flex items-center justify-between py-3">
+        <Link href="/" className="shrink-0" aria-label="Beyond4Walls home">
+          <Image
+            src="/images/logo_light.png"
+            alt="Beyond4Walls"
+            width={1600}
+            height={1000}
+            priority
+            className="h-[46px] w-[132px] object-cover object-center sm:h-14 sm:w-40"
+          />
         </Link>
 
         <nav className="hidden md:flex items-center gap-8 text-sm text-slate-700">
